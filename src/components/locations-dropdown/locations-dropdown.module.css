@@ -1,0 +1,11 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 280px;
+  overflow-y: auto;
+  background-color: transparent;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-color) transparent;
+}
