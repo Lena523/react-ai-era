@@ -1,3 +1,5 @@
+import type { ErrorApiObject, GeocodingResponse, GeocodingResult } from './types';
+
 export const WEATHER_MAP: Record<number, { label: string; icon: string }> = {
   0: { label: 'Clear sky', icon: '☀️' },
   1: { label: 'Mainly clear', icon: '🌤️' },
@@ -31,4 +33,44 @@ export const WEATHER_MAP: Record<number, { label: string; icon: string }> = {
 
 export function getWeatherInfo(code: number) {
   return WEATHER_MAP[code] || { label: 'Cloudy', icon: '☁️' };
+}
+
+export function isErrorApiObject(data: unknown): data is ErrorApiObject {
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+    return false;
+  }
+
+  const checkItem = data as Record<string, unknown>;
+
+  return typeof checkItem.error === 'boolean' && typeof checkItem.reason === 'string';
+}
+
+function isGeocodingResult(data: unknown): data is GeocodingResult {
+  if (typeof data !== 'object' || data === null) {
+    return false;
+  }
+
+  const item = data as Record<string, unknown>;
+
+  return (
+    typeof item.id === 'number' &&
+    typeof item.name === 'string' &&
+    typeof item.latitude === 'number' &&
+    typeof item.longitude === 'number' &&
+    typeof item.country === 'string'
+  );
+}
+
+export function isGeocodingResponse(data: unknown): data is GeocodingResponse {
+  if (typeof data !== 'object' || data === null) {
+    return false;
+  }
+
+  const response = data as Record<string, unknown>;
+
+  return (
+    typeof response.generationtime_ms === 'number' &&
+    Array.isArray(response.results) &&
+    response.results.every(isGeocodingResult)
+  );
 }
