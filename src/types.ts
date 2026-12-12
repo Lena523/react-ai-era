@@ -64,3 +64,11 @@ export const UNITS = {
     precipitation_unit: 'inch',
   },
 } as const;
+
+export type UnitSystem = keyof typeof UNITS;
+export type UnitValues = (typeof UNITS)[UnitSystem];
+
+export type WeatherDataState = {
+  location: string;
+  units: UnitValues;
+};

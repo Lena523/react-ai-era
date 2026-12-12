@@ -1,8 +1,5 @@
 import { isErrorApiObject, isGeocodingResponse } from '../utils';
-import { UNITS } from '../types';
-
-type UnitSystem = keyof typeof UNITS;
-type UnitValues = (typeof UNITS)[UnitSystem];
+import type { UnitValues } from '../types';
 
 interface FetchGeopositionProps {
   location: string;
@@ -44,7 +41,7 @@ export async function fetchGeoposition({ location, units }: FetchGeopositionProp
   }
 }
 
-export async function fetchLocation({ latitude, longitude, units }: FetchLocationProps) {
+async function fetchLocation({ latitude, longitude, units }: FetchLocationProps) {
   try {
     const params = new URLSearchParams({
       latitude: String(latitude),
