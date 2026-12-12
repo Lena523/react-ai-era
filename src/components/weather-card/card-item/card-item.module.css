@@ -18,6 +18,11 @@
   color: var(--text-primary);
 }
 
+.itemsBlock {
+  display: flex;
+  gap: 3px;
+}
+
 @media (max-width: 700px) {
   .detailItem {
     display: grid;

@@ -93,5 +93,6 @@ export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData =
     windSpeed: current.wind_speed_10m,
     precipitation: current.precipitation,
     weatherCode: current.weather_code,
+    units: dataResponse.weather.current_units,
   };
 };

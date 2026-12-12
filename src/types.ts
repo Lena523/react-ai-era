@@ -32,6 +32,7 @@ export interface WeatherCardData {
   precipitation: number;
   windSpeed: number;
   humidity: number;
+  units: CurrentUnits;
 }
 
 export interface WeatherResult {

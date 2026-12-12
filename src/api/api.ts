@@ -14,7 +14,7 @@ interface FetchLocationProps {
 
 export async function fetchGeoposition({ location, units }: FetchGeopositionProps) {
   const response = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}=&count=1&language=en&format=json`,
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=en&format=json`,
   );
   if (!response.ok) {
     throw new Error(`HTTP error! Status: ${response.status}`);
@@ -29,7 +29,7 @@ export async function fetchGeoposition({ location, units }: FetchGeopositionProp
     const { latitude, longitude, name, country } = weatherData;
     const fetchedResult = await fetchLocation({ latitude, longitude, units });
     if (fetchedResult) {
-      return { weather: fetchedResult, name: name, country: country };
+      return { weather: fetchedResult, name: name, country: country, units };
     }
   }
   throw new Error('The location is not found');

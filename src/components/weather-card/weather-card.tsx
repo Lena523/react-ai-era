@@ -27,14 +27,28 @@ export default function WeatherCard({ data }: WeatherCardProps) {
       </header>
 
       <div className={styles.mainTemp}>
-        <span className={styles.tempValue}>{Math.round(data.temperature)}°</span>
-        <span className={styles.feelsLike}>Feels like {Math.round(data.apparentTemperature)}°</span>
+        <span className={styles.tempValue}>
+          {Math.round(data.temperature)}
+          {data.units.temperature_2m}
+        </span>
+        <span className={styles.feelsLike}>
+          Feels like {Math.round(data.apparentTemperature)}
+          {data.units.apparent_temperature}
+        </span>
       </div>
 
       <div className={styles.detailsGrid}>
-        <CardItem itemText="Wind" itemValue={data.humidity} />
-        <CardItem itemText="Humidity" itemValue={data.humidity} />
-        <CardItem itemText="Precipitation" itemValue={data.precipitation} />
+        <CardItem itemText="Wind" itemValue={data.humidity} itemUnit={data.units.wind_speed_10m} />
+        <CardItem
+          itemText="Humidity"
+          itemValue={data.humidity}
+          itemUnit={data.units.relative_humidity_2m}
+        />
+        <CardItem
+          itemText="Precipitation"
+          itemValue={data.precipitation}
+          itemUnit={data.units.precipitation}
+        />
       </div>
     </article>
   );
