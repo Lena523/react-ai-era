@@ -1,5 +1,5 @@
 import { isErrorApiObject, isGeocodingResponse } from '../utils';
-import type { UnitValues } from '../types';
+import type { UnitValues, WeatherResponse } from '../types';
 
 interface FetchGeopositionProps {
   location: string;
@@ -13,51 +13,44 @@ interface FetchLocationProps {
 }
 
 export async function fetchGeoposition({ location, units }: FetchGeopositionProps) {
-  try {
-    const response = await fetch(
-      `https://geocoding-api.open-meteo.com/v1/search?${location}=&count=1&language=en&format=json`,
-    );
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-    console.log(response);
-    const data = await response.json();
-    if (isGeocodingResponse(data) && data.results) {
-      const weatherData = data?.results[0];
-      const { latitude, longitude, name, country } = weatherData;
-      return { city: name, country: country, fn: fetchLocation({ latitude, longitude, units }) };
-    }
-    throw new Error('The response is not correct');
-  } catch (error) {
-    if (isErrorApiObject(error)) {
-      return error.reason;
-    }
-
-    if (error instanceof Error) {
-      return { message: error.message, cause: error.cause };
-    }
-
-    return null;
+  const response = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}=&count=1&language=en&format=json`,
+  );
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
   }
+  const data = await response.json();
+
+  if (isErrorApiObject(data)) {
+    throw new Error(data.reason);
+  }
+  if (isGeocodingResponse(data) && data.results) {
+    const weatherData = data?.results[0];
+    const { latitude, longitude, name, country } = weatherData;
+    const fetchedResult = await fetchLocation({ latitude, longitude, units });
+    if (fetchedResult) {
+      return { weather: fetchedResult, name: name, country: country };
+    }
+  }
+  throw new Error('The location is not found');
 }
 
-async function fetchLocation({ latitude, longitude, units }: FetchLocationProps) {
-  try {
-    const params = new URLSearchParams({
-      latitude: String(latitude),
-      longitude: String(longitude),
-      current:
-        'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',
-      forecast_days: '1',
-      ...units,
-    });
-    const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
-    console.log(response);
-    return response.json();
-  } catch (error) {
-    if (error instanceof Error) {
-      return { message: error.message, cause: error.cause };
-    }
-    return null;
+async function fetchLocation({
+  latitude,
+  longitude,
+  units,
+}: FetchLocationProps): Promise<WeatherResponse | null> {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    current:
+      'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',
+    forecast_days: '1',
+    ...units,
+  });
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
   }
+  return response.json();
 }

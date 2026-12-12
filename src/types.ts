@@ -34,6 +34,12 @@ export interface WeatherCardData {
   humidity: number;
 }
 
+export interface WeatherResult {
+  weather: WeatherResponse;
+  name: string;
+  country: string;
+}
+
 export interface GeocodingResult {
   id: number;
   name: string;

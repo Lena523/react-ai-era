@@ -1,4 +1,10 @@
-import type { ErrorApiObject, GeocodingResponse, GeocodingResult } from './types';
+import type {
+  ErrorApiObject,
+  GeocodingResponse,
+  GeocodingResult,
+  WeatherCardData,
+  WeatherResult,
+} from './types';
 
 export const WEATHER_MAP: Record<number, { label: string; icon: string }> = {
   0: { label: 'Clear sky', icon: '☀️' },
@@ -74,3 +80,18 @@ export function isGeocodingResponse(data: unknown): data is GeocodingResponse {
     response.results.every(isGeocodingResult)
   );
 }
+
+export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData => {
+  const { current } = dataResponse.weather;
+
+  return {
+    city: dataResponse.name,
+    country: dataResponse.country,
+    temperature: current.temperature_2m,
+    apparentTemperature: current.apparent_temperature,
+    humidity: current.relative_humidity_2m,
+    windSpeed: current.wind_speed_10m,
+    precipitation: current.precipitation,
+    weatherCode: current.weather_code,
+  };
+};

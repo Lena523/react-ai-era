@@ -4,10 +4,13 @@ import type { WeatherCardData } from '../../types';
 import CardItem from './card-item/card-item';
 
 interface WeatherCardProps {
-  data: WeatherCardData;
+  data: WeatherCardData | null;
 }
 
 export default function WeatherCard({ data }: WeatherCardProps) {
+  if (!data) {
+    return null;
+  }
   const weather = getWeatherInfo(data.weatherCode);
 
   return (
