@@ -35,6 +35,9 @@ export default function WeatherCard({ data }: WeatherCardProps) {
           Feels like {Math.round(data.apparentTemperature)}
           {data.units.apparent_temperature}
         </span>
+        <button className={styles.button} type="button">
+          Save
+        </button>
       </div>
 
       <div className={styles.detailsGrid}>

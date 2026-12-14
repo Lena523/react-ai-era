@@ -85,6 +85,10 @@ export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData =
   const { current } = dataResponse.weather;
 
   return {
+    id: dataResponse.id,
+    name: dataResponse.name,
+    latitude: dataResponse.weather.latitude,
+    longitude: dataResponse.weather.longitude,
     city: dataResponse.name,
     country: dataResponse.country,
     temperature: current.temperature_2m,
@@ -94,5 +98,6 @@ export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData =
     precipitation: current.precipitation,
     weatherCode: current.weather_code,
     units: dataResponse.weather.current_units,
+    fetchedAt: dataResponse.weather.generationtime_ms,
   };
 };

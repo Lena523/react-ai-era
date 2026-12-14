@@ -70,6 +70,20 @@
   border-top: 1px solid var(--border-color);
 }
 
+.button {
+  padding: 8px 18px;
+  color: #ffffff;
+  font-weight: 400;
+  border-radius: var(--radius-md);
+  transition: background-color 0.15s ease;
+  background-color: var(--accent-color);
+  margin-left: 2rem;
+}
+
+.button:hover {
+  background-color: var(--accent-hover);
+}
+
 @media (max-width: 700px) {
   .detailsGrid {
     grid-template-columns: 1fr;

@@ -26,10 +26,18 @@ export async function fetchGeoposition({ location, units }: FetchGeopositionProp
   }
   if (isGeocodingResponse(data) && data.results) {
     const weatherData = data?.results[0];
-    const { latitude, longitude, name, country } = weatherData;
+    const { id, latitude, longitude, name, country } = weatherData;
     const fetchedResult = await fetchLocation({ latitude, longitude, units });
     if (fetchedResult) {
-      return { weather: fetchedResult, name: name, country: country, units };
+      return {
+        id: id,
+        latitude: latitude,
+        longitude: longitude,
+        country: country,
+        name: name,
+        weather: fetchedResult,
+        units,
+      };
     }
   }
   throw new Error('The location is not found');

@@ -1,17 +1,17 @@
 export interface CurrentUnits {
+  weather_code: string;
   temperature_2m: string;
   relative_humidity_2m: string;
   apparent_temperature: string;
-  weather_code: string;
   wind_speed_10m: string;
   precipitation: string;
 }
 
 export interface CurrentWeather {
+  weather_code: number;
   temperature_2m: number;
   relative_humidity_2m: number;
   apparent_temperature: number;
-  weather_code: number;
   wind_speed_10m: number;
   precipitation: number;
 }
@@ -19,24 +19,31 @@ export interface CurrentWeather {
 export interface WeatherResponse {
   latitude: number;
   longitude: number;
+  generationtime_ms: number;
   current_units: CurrentUnits;
   current: CurrentWeather;
 }
 
 export interface WeatherCardData {
-  city: string;
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
   country: string;
+  city: string;
+  weatherCode: number;
   temperature: number;
   apparentTemperature: number;
-  weatherCode: number;
   precipitation: number;
   windSpeed: number;
   humidity: number;
+  fetchedAt: number;
   units: CurrentUnits;
 }
 
 export interface WeatherResult {
   weather: WeatherResponse;
+  id: number;
   name: string;
   country: string;
 }
@@ -79,3 +86,15 @@ export type WeatherDataState = {
   location: string;
   units: UnitValues;
 };
+
+type Status = 'idle' | 'loading' | 'success' | 'error';
+export interface SavedLocation {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: UnitSystem;
+  weather?: { tempC: number; code: number; fetchedAt: number };
+  status: Status;
+  error?: string;
+}
