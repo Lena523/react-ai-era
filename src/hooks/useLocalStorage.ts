@@ -1,16 +1,36 @@
-import type { SavedLocation } from '../types';
-import { useState } from 'react';
+import type { ActionType, SavedLocation } from '../types';
+import { useEffect, useReducer } from 'react';
+import { initLocations } from '../utils';
+
+function reducer(state: SavedLocation[] | [], action: ActionType): SavedLocation[] {
+  switch (action.type) {
+    case 'add':
+      return [...state, { ...action.payload, status: 'idle', error: undefined }];
+
+    case 'remove':
+      return state.filter((item) => item.id !== action.payload.id);
+
+    case 'refetch':
+      return state.map((item) =>
+        item.id === action.payload.id
+          ? {
+              ...item,
+              status: action.payload.status,
+              error: action.payload.error,
+            }
+          : item,
+      );
+    default:
+      return state;
+  }
+}
 
 export function useLocalStorage() {
-  const [locations, setLocations] = useState<SavedLocation[]>(() => {
-    const locationsData = localStorage.getItem('locations-list');
-    return locationsData ? JSON.parse(locationsData) : [];
-  });
-  const addLocation = ({ ...data }: SavedLocation) => {
-    const updatedArray = [...locations, data];
-    localStorage.setItem('locations-list', JSON.stringify(updatedArray));
-    setLocations(updatedArray);
-  };
+  const [savedLocations, dispatch] = useReducer(reducer, undefined, initLocations);
 
-  return { locations, addLocation };
+  useEffect(() => {
+    localStorage.setItem('locations-list', JSON.stringify(savedLocations));
+  }, [savedLocations]);
+
+  return { savedLocations, dispatch };
 }

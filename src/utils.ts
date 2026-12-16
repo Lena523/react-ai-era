@@ -2,8 +2,9 @@ import type {
   ErrorApiObject,
   GeocodingResponse,
   GeocodingResult,
-  WeatherCardData,
   WeatherResult,
+  SavedLocation,
+  WeatherCardData,
 } from './types';
 
 export const WEATHER_MAP: Record<number, { label: string; icon: string }> = {
@@ -101,3 +102,22 @@ export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData =
     fetchedAt: dataResponse.weather.generationtime_ms,
   };
 };
+
+export function changeCardFormat(stored: WeatherCardData): SavedLocation {
+  return {
+    ...stored,
+    status: 'idle',
+    error: undefined,
+  };
+}
+
+export function initLocations(): SavedLocation[] {
+  const raw = localStorage.getItem('locations-list');
+  if (!raw) return [];
+
+  try {
+    return JSON.parse(raw) as SavedLocation[];
+  } catch {
+    return [];
+  }
+}

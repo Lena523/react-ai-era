@@ -87,14 +87,29 @@ export type WeatherDataState = {
   units: UnitValues;
 };
 
-type Status = 'idle' | 'loading' | 'success' | 'error';
+export type Status = 'idle' | 'loading' | 'success' | 'error';
 export interface SavedLocation {
-  id: string;
+  id: number;
   name: string;
   latitude: number;
   longitude: number;
-  units: UnitSystem;
+  units: CurrentUnits;
   weather?: { tempC: number; code: number; fetchedAt: number };
   status: Status;
   error?: string;
 }
+
+export type UserActions = 'add' | 'refetch' | 'remove';
+
+export type ActionType =
+  | { type: 'add'; payload: SavedLocation }
+  | { type: 'remove'; payload: { id: number } }
+  | {
+      type: 'refetch';
+      payload: {
+        id: number;
+        status: Status;
+        weather?: SavedLocation['weather'];
+        error?: string;
+      };
+    };
