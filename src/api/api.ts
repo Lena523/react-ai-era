@@ -30,7 +30,7 @@ export async function fetchGeoposition({ location, units }: FetchGeopositionProp
     const fetchedResult = await fetchLocation({ latitude, longitude, units });
     if (fetchedResult) {
       return {
-        id: id,
+        id: `${id.toString()}${fetchedResult.generationtime_ms.toString()}`,
         latitude: latitude,
         longitude: longitude,
         country: country,

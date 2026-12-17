@@ -25,7 +25,7 @@ export interface WeatherResponse {
 }
 
 export interface WeatherCardData {
-  id: number;
+  id: string;
   name: string;
   latitude: number;
   longitude: number;
@@ -43,7 +43,7 @@ export interface WeatherCardData {
 
 export interface WeatherResult {
   weather: WeatherResponse;
-  id: number;
+  id: string;
   name: string;
   country: string;
 }
@@ -89,12 +89,12 @@ export type WeatherDataState = {
 
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 export interface SavedLocation {
-  id: number;
+  id: string;
   name: string;
   latitude: number;
   longitude: number;
   units: CurrentUnits;
-  weather?: { tempC: number; code: number; fetchedAt: number };
+  weather: { tempC: number; code: number; fetchedAt: number };
   status: Status;
   error?: string;
 }
@@ -103,11 +103,11 @@ export type UserActions = 'add' | 'refetch' | 'remove';
 
 export type ActionType =
   | { type: 'add'; payload: SavedLocation }
-  | { type: 'remove'; payload: { id: number } }
+  | { type: 'remove'; payload: { id: string } }
   | {
       type: 'refetch';
       payload: {
-        id: number;
+        id: string;
         status: Status;
         weather?: SavedLocation['weather'];
         error?: string;

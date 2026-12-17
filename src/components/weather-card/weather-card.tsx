@@ -1,31 +1,29 @@
 import styles from './weather-card.module.css';
-import { getWeatherInfo } from '../../utils';
-import type { WeatherCardData } from '../../types';
+import { getWeatherInfo, changeCardFormat } from '../../utils';
+import type { ActionType, WeatherCardData } from '../../types';
 import CardItem from './card-item/card-item';
+import WeatherCardHeader from './weather-card-header/weather-card-header';
 
-interface WeatherCardProps {
+type WeatherCardProps = {
   data: WeatherCardData | null;
-}
+  dispatch: (action: ActionType) => void;
+};
 
-export default function WeatherCard({ data }: WeatherCardProps) {
+export default function WeatherCard({ data, dispatch }: WeatherCardProps) {
   if (!data) {
     return null;
   }
   const weather = getWeatherInfo(data.weatherCode);
+  const locationsItem = changeCardFormat(data);
 
   return (
     <article className={styles.card}>
-      <header className={styles.header}>
-        <div>
-          <div className={styles.location}>
-            <h2 className={styles.city}>{data.city}</h2>
-            <p className={styles.country}>{data.country}</p>
-          </div>
-          <p className={styles.status}>{weather.label}</p>
-        </div>
-        <div className={styles.icon}>{weather.icon}</div>
-      </header>
-
+      <WeatherCardHeader
+        city={data.city}
+        country={data.country}
+        label={weather.label}
+        icon={weather.icon}
+      />
       <div className={styles.mainTemp}>
         <span className={styles.tempValue}>
           {Math.round(data.temperature)}
@@ -35,7 +33,11 @@ export default function WeatherCard({ data }: WeatherCardProps) {
           Feels like {Math.round(data.apparentTemperature)}
           {data.units.apparent_temperature}
         </span>
-        <button className={styles.button} type="button">
+        <button
+          className={styles.button}
+          type="button"
+          onClick={() => dispatch({ type: 'add', payload: locationsItem })}
+        >
           Save
         </button>
       </div>

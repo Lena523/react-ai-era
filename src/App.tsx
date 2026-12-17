@@ -5,6 +5,7 @@ import LocationsDropDown from './components/locations-dropdown/locations-dropdow
 import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { UNITS, type WeatherDataState, type UnitSystem } from './types';
 import { useWeather } from './hooks/useWeather';
+import { useLocalStorage } from './hooks/useLocalStorage';
 
 export function App() {
   const [weatherData, setWeatherData] = useState<WeatherDataState>({
@@ -13,6 +14,7 @@ export function App() {
   });
 
   const { weather, error, isLoading, loadWeather } = useWeather();
+  const { savedLocations, dispatch } = useLocalStorage();
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -45,8 +47,8 @@ export function App() {
       />
       <div className={styles.content}>
         {isLoading && <p>Loading...</p>}
-        {!error && !isLoading && weather && <WeatherCard data={weather} />}
-        <LocationsDropDown />
+        {!error && !isLoading && weather && <WeatherCard data={weather} dispatch={dispatch} />}
+        <LocationsDropDown locations={savedLocations} dispatch={dispatch} />
       </div>
     </main>
   );

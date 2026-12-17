@@ -15,6 +15,12 @@
   border-color: var(--accent-color);
 }
 
+.firstLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .info {
   display: flex;
   flex-direction: column;
@@ -22,14 +28,15 @@
 }
 
 .city {
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
-.country {
-  font-size: 13px;
-  color: var(--text-secondary);
+.temperature {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .removeBtn {
@@ -52,4 +59,9 @@
 .removeBtn:hover {
   color: var(--text-primary);
   font-weight: 900;
+}
+
+.icon {
+  font-size: 24px;
+  line-height: 1;
 }

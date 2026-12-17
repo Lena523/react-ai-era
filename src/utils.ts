@@ -105,7 +105,16 @@ export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData =
 
 export function changeCardFormat(stored: WeatherCardData): SavedLocation {
   return {
-    ...stored,
+    id: stored.id,
+    name: stored.name,
+    latitude: stored.latitude,
+    longitude: stored.longitude,
+    units: stored.units,
+    weather: {
+      tempC: stored.temperature,
+      code: stored.weatherCode,
+      fetchedAt: stored.fetchedAt,
+    },
     status: 'idle',
     error: undefined,
   };
@@ -116,7 +125,12 @@ export function initLocations(): SavedLocation[] {
   if (!raw) return [];
 
   try {
-    return JSON.parse(raw) as SavedLocation[];
+    const parsed = JSON.parse(raw) as SavedLocation[];
+    return parsed.map((item) => ({
+      ...item,
+      status: 'idle',
+      error: undefined,
+    }));
   } catch {
     return [];
   }
