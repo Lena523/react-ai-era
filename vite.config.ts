@@ -19,6 +19,16 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@components': '/src/components',
+      '@hooks': '/src/hooks',
+      '@api': '/src/api',
+      '@utils': '/src/utils.ts',
+      '@app-types': '/src/types.ts',
+      '@': '/src',
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

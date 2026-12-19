@@ -1,4 +1,4 @@
-import type { SavedLocation, ActionType, UnitValues } from '../../types';
+import type { SavedLocation, ActionType, UnitValues } from '@app-types';
 import LocationItem from './location-item/location-item';
 import styles from './locations-dropdown.module.css';
 

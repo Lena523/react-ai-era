@@ -1,5 +1,5 @@
-import { isErrorApiObject, isGeocodingResponse } from '../utils';
-import type { UnitValues, WeatherResponse } from '../types';
+import { isErrorApiObject, isGeocodingResponse } from '@utils';
+import type { UnitValues, WeatherResponse } from '@app-types';
 
 interface FetchGeopositionProps {
   location: string;

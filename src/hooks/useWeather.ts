@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { fetchGeoposition } from '../api/api';
-import { mapWeatherToCard } from '../utils';
-import type { WeatherCardData, WeatherDataState } from '../types';
+import { fetchGeoposition } from '@api/api';
+import { mapWeatherToCard } from '@utils';
+import type { WeatherCardData, WeatherDataState } from '@app-types';
 
 type WeatherQueryProps = {
   query: WeatherDataState | null;

@@ -5,7 +5,7 @@ import type {
   WeatherResult,
   SavedLocation,
   WeatherCardData,
-} from './types';
+} from '@app-types';
 
 export const WEATHER_MAP: Record<number, { label: string; icon: string }> = {
   0: { label: 'Clear sky', icon: '☀️' },

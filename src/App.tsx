@@ -1,12 +1,12 @@
 import styles from './App.module.css';
-import SearchBar from './components/search-bar/search-bar';
-import WeatherCard from './components/weather-card/weather-card';
-import LocationsDropDown from './components/locations-dropdown/locations-dropdown';
+import SearchBar from '@components/search-bar';
+import WeatherCard from '@components/weather-card';
+import LocationsDropDown from '@components/locations-dropdown';
 import { useState, type ChangeEvent, type SubmitEvent } from 'react';
-import { UNITS, type WeatherDataState, type UnitSystem } from './types';
-import { useWeather } from './hooks/useWeather';
-import { useLocalStorage } from './hooks/useLocalStorage';
-import Spinner from './components/spinner/spinner';
+import { UNITS, type WeatherDataState, type UnitSystem } from '@app-types';
+import { useWeather } from '@hooks/useWeather';
+import { useLocalStorage } from '@hooks/useLocalStorage';
+import Spinner from '@components/spinner';
 
 export function App() {
   const [weatherData, setWeatherData] = useState<WeatherDataState>({

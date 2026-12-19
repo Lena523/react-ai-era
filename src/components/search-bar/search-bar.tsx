@@ -1,6 +1,6 @@
 import styles from './search-bar.module.css';
 import { type SubmitEvent, type ChangeEvent } from 'react';
-import { UNITS, type UnitValues } from '../../types';
+import { UNITS, type UnitValues } from '@app-types';
 
 type SearchBarProps = {
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;

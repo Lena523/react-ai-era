@@ -1,6 +1,6 @@
 import styles from './weather-card.module.css';
-import { getWeatherInfo, changeCardFormat } from '../../utils';
-import type { ActionType, WeatherCardData } from '../../types';
+import { getWeatherInfo, changeCardFormat } from '@utils';
+import type { ActionType, WeatherCardData } from '@app-types';
 import CardItem from './card-item/card-item';
 import WeatherCardHeader from './weather-card-header/weather-card-header';
 

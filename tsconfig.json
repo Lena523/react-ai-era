@@ -5,6 +5,14 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@components/*": ["./src/components/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@utils": ["./src/utils.ts"],
+      "@app-types": ["./src/types.ts"],
+      "@api/*": ["./src/api/*"]
+    },
 
     /* Bundler mode */
     "moduleResolution": "bundler",

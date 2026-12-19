@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { fetchGeoposition } from '../api/api';
-import type { ActionType, SavedLocation, UnitValues } from '../types';
+import { fetchGeoposition } from '@api/api';
+import type { ActionType, SavedLocation, UnitValues } from '@app-types';
 
 type RefetchWeatherProps = {
   location: SavedLocation;

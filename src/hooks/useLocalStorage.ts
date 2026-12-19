@@ -1,6 +1,6 @@
-import type { ActionType, SavedLocation } from '../types';
+import type { ActionType, SavedLocation } from '@app-types';
 import { useEffect, useReducer } from 'react';
-import { initLocations } from '../utils';
+import { initLocations } from '@utils';
 
 function reducer(state: SavedLocation[] | [], action: ActionType): SavedLocation[] {
   switch (action.type) {

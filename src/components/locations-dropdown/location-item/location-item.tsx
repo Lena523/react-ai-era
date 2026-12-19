@@ -1,7 +1,7 @@
-import type { SavedLocation, ActionType, UnitValues } from '../../../types';
-import { getWeatherInfo } from '../../../utils';
+import type { SavedLocation, ActionType, UnitValues } from '@app-types';
+import { getWeatherInfo } from '@utils';
 import styles from './location-item.module.css';
-import useRefetchWeather from '../../../hooks/useRefetchWeather';
+import useRefetchWeather from '@hooks/useRefetchWeather';
 
 type LocationItemProps = {
   location: SavedLocation;
