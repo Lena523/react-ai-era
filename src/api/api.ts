@@ -14,7 +14,7 @@ interface FetchLocationProps {
 
 export async function fetchGeoposition({ location, units }: FetchGeopositionProps) {
   const response = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=en&format=json`,
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=3&language=en&format=json`,
   );
   if (!response.ok) {
     throw new Error(`HTTP error! Status: ${response.status}`);

@@ -6,10 +6,11 @@ import WeatherCardHeader from './weather-card-header/weather-card-header';
 
 type WeatherCardProps = {
   data: WeatherCardData | null;
+  isSaved: boolean;
   dispatch: (action: ActionType) => void;
 };
 
-export default function WeatherCard({ data, dispatch }: WeatherCardProps) {
+export default function WeatherCard({ data, dispatch, isSaved }: WeatherCardProps) {
   if (!data) {
     return null;
   }
@@ -37,8 +38,9 @@ export default function WeatherCard({ data, dispatch }: WeatherCardProps) {
           className={styles.button}
           type="button"
           onClick={() => dispatch({ type: 'add', payload: locationsItem })}
+          disabled={isSaved}
         >
-          Save
+          {isSaved ? 'Saved' : 'Save'}
         </button>
       </div>
 

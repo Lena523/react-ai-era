@@ -16,6 +16,18 @@
   gap: 1.5rem;
 }
 
+.weatherSection {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.content > *:last-child {
+  flex: 1;
+}
+
 .content > *:first-child {
   flex: 2;
 }

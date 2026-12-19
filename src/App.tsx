@@ -6,6 +6,7 @@ import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { UNITS, type WeatherDataState, type UnitSystem } from './types';
 import { useWeather } from './hooks/useWeather';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import Spinner from './components/spinner/spinner';
 
 export function App() {
   const [weatherData, setWeatherData] = useState<WeatherDataState>({
@@ -15,6 +16,7 @@ export function App() {
   const [query, setQuery] = useState<WeatherDataState | null>(null);
   const { weather, error, isLoading } = useWeather({ query });
   const { savedLocations, dispatch } = useLocalStorage();
+
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setQuery({ ...weatherData });
@@ -22,18 +24,13 @@ export function App() {
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    if (name === 'units') {
-      setWeatherData((prev) => ({
-        ...prev,
-        units: UNITS[value as UnitSystem],
-      }));
-      return;
-    }
     setWeatherData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === 'units' ? UNITS[value as UnitSystem] : value,
     }));
   };
+
+  const isSaved = weather ? savedLocations.some((item) => item.id === weather.id) : false;
 
   return (
     <main className={styles.main}>
@@ -45,8 +42,12 @@ export function App() {
         units={weatherData.units}
       />
       <div className={styles.content}>
-        {isLoading && <p>Loading...</p>}
-        {!error && !isLoading && weather && <WeatherCard data={weather} dispatch={dispatch} />}
+        <div className={styles.weatherSection}>
+          {isLoading && <Spinner />}
+          {!error && !isLoading && weather && (
+            <WeatherCard data={weather} isSaved={isSaved} dispatch={dispatch} />
+          )}
+        </div>
         <LocationsDropDown
           locations={savedLocations}
           units={weatherData.units}

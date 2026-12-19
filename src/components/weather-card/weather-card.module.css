@@ -44,6 +44,15 @@
   margin-left: 2rem;
 }
 
+.button:disabled {
+  background-color: #9ca3af;
+  color: #e5e7eb;
+  border-color: #9ca3af;
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .button:hover {
   background-color: var(--accent-hover);
 }

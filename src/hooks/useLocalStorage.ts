@@ -5,6 +5,9 @@ import { initLocations } from '../utils';
 function reducer(state: SavedLocation[] | [], action: ActionType): SavedLocation[] {
   switch (action.type) {
     case 'add':
+      if (state.some((item) => item.id === action.payload.id)) {
+        return state;
+      }
       return [...state, { ...action.payload, status: 'idle', error: undefined }];
 
     case 'remove':
@@ -35,9 +38,5 @@ export function useLocalStorage() {
     localStorage.setItem('locations-list', JSON.stringify(savedLocations));
   }, [savedLocations]);
 
-  const findLocation = (id: string) => {
-    return savedLocations.filter((location) => location.id === id);
-  };
-
-  return { savedLocations, dispatch, findLocation };
+  return { savedLocations, dispatch };
 }
