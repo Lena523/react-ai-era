@@ -110,6 +110,7 @@ export type ActionType =
         id: string;
         status: Status;
         weather?: SavedLocation['weather'];
+        units?: CurrentUnits;
         error?: string;
       };
     };

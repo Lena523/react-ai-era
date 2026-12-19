@@ -17,9 +17,12 @@ function reducer(state: SavedLocation[] | [], action: ActionType): SavedLocation
               ...item,
               status: action.payload.status,
               error: action.payload.error,
+              weather: action.payload.weather ?? item.weather,
+              units: action.payload.units ?? item.units,
             }
           : item,
       );
+
     default:
       return state;
   }
@@ -32,5 +35,9 @@ export function useLocalStorage() {
     localStorage.setItem('locations-list', JSON.stringify(savedLocations));
   }, [savedLocations]);
 
-  return { savedLocations, dispatch };
+  const findLocation = (id: string) => {
+    return savedLocations.filter((location) => location.id === id);
+  };
+
+  return { savedLocations, dispatch, findLocation };
 }

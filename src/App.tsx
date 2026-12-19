@@ -12,13 +12,12 @@ export function App() {
     location: '',
     units: UNITS.metric,
   });
-
-  const { weather, error, isLoading, loadWeather } = useWeather();
+  const [query, setQuery] = useState<WeatherDataState | null>(null);
+  const { weather, error, isLoading } = useWeather({ query });
   const { savedLocations, dispatch } = useLocalStorage();
-
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    loadWeather(weatherData);
+    setQuery({ ...weatherData });
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -48,7 +47,11 @@ export function App() {
       <div className={styles.content}>
         {isLoading && <p>Loading...</p>}
         {!error && !isLoading && weather && <WeatherCard data={weather} dispatch={dispatch} />}
-        <LocationsDropDown locations={savedLocations} dispatch={dispatch} />
+        <LocationsDropDown
+          locations={savedLocations}
+          units={weatherData.units}
+          dispatch={dispatch}
+        />
       </div>
     </main>
   );
