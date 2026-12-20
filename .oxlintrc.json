@@ -15,7 +15,15 @@
     "react/rules-of-hooks": "error",
     "typescript/ban-ts-comment": "error",
     "react/exhaustive-deps": "warn",
-    "react/react-in-jsx-scope": "off"
+    "react/react-in-jsx-scope": "off",
+    "max-lines-per-function": [
+      "warn",
+      {
+        "max": 60,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ]
   },
   "ignorePatterns": [
     "dist",

@@ -1,7 +1,6 @@
 import type {
   ErrorApiObject,
   GeocodingResponse,
-  GeocodingResult,
   WeatherResult,
   SavedLocation,
   WeatherCardData,
@@ -52,34 +51,16 @@ export function isErrorApiObject(data: unknown): data is ErrorApiObject {
   return typeof checkItem.error === 'boolean' && typeof checkItem.reason === 'string';
 }
 
-function isGeocodingResult(data: unknown): data is GeocodingResult {
-  if (typeof data !== 'object' || data === null) {
-    return false;
-  }
-
-  const item = data as Record<string, unknown>;
-
-  return (
-    typeof item.id === 'number' &&
-    typeof item.name === 'string' &&
-    typeof item.latitude === 'number' &&
-    typeof item.longitude === 'number' &&
-    typeof item.country === 'string'
-  );
-}
-
 export function isGeocodingResponse(data: unknown): data is GeocodingResponse {
   if (typeof data !== 'object' || data === null) {
     return false;
   }
 
-  const response = data as Record<string, unknown>;
+  if ('results' in data && data.results !== undefined) {
+    return Array.isArray(data.results);
+  }
 
-  return (
-    typeof response.generationtime_ms === 'number' &&
-    Array.isArray(response.results) &&
-    response.results.every(isGeocodingResult)
-  );
+  return 'generationtime_ms' in data && typeof data.generationtime_ms === 'number';
 }
 
 export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData => {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { fetchGeoposition } from '@api/api';
+import ApiError from '@api/api-errors';
 import { mapWeatherToCard } from '@utils';
 import type { WeatherCardData, WeatherDataState } from '@app-types';
 
@@ -9,7 +10,7 @@ type WeatherQueryProps = {
 
 export function useWeather({ query }: WeatherQueryProps) {
   const [weather, setWeather] = useState<WeatherCardData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ApiError | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -27,7 +28,15 @@ export function useWeather({ query }: WeatherQueryProps) {
         }
       } catch (err) {
         if (!ignore) {
-          setError(err instanceof Error ? err.message : 'Request failed');
+          setError(
+            err instanceof ApiError
+              ? err
+              : new ApiError({
+                  code: 'INVALID_RESPONSE',
+                  message: err instanceof Error ? err.message : 'Unexpected error',
+                  cause: err,
+                }),
+          );
         }
       } finally {
         if (!ignore) {

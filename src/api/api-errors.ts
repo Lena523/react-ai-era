@@ -8,7 +8,7 @@ export type ApiErrorCode =
 
 export type ApiEndpoint = 'geocoding' | 'forecast';
 
-interface ApiErrorOptions {
+export interface ApiErrorOptions {
   code: ApiErrorCode;
   message: string;
   endpoint?: ApiEndpoint;

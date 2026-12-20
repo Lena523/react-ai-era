@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
+import { toast } from 'sonner';
 import { fetchGeoposition } from '@api/api';
 import type { ActionType, SavedLocation, UnitValues } from '@app-types';
+import ApiError from '@/api/api-errors';
 
 type RefetchWeatherProps = {
   location: SavedLocation;
@@ -36,14 +38,16 @@ export default function useRefetchWeather({ location, units, dispatch }: Refetch
             },
           });
         }
-      } catch (error) {
+      } catch (err) {
         if (!ignore) {
+          const message = err instanceof ApiError ? err.message : 'Unexpected error';
+          toast.error(`Failed to update ${location.name}: ${message}`);
           dispatch({
             type: 'refetch',
             payload: {
               id: location.id,
               status: 'error',
-              error: error instanceof Error ? error.message : 'Request failed',
+              error: message,
             },
           });
         }

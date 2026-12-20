@@ -2,11 +2,12 @@ import styles from './App.module.css';
 import SearchBar from '@components/search-bar';
 import WeatherCard from '@components/weather-card';
 import LocationsDropDown from '@components/locations-dropdown';
-import { useState, type ChangeEvent, type SubmitEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { UNITS, type WeatherDataState, type UnitSystem } from '@app-types';
 import { useWeather } from '@hooks/useWeather';
 import { useLocalStorage } from '@hooks/useLocalStorage';
 import Spinner from '@components/spinner';
+import { Toaster, toast } from 'sonner';
 
 export function App() {
   const [weatherData, setWeatherData] = useState<WeatherDataState>({
@@ -16,6 +17,12 @@ export function App() {
   const [query, setQuery] = useState<WeatherDataState | null>(null);
   const { weather, error, isLoading } = useWeather({ query });
   const { savedLocations, dispatch } = useLocalStorage();
+
+  useEffect(() => {
+    if (error) {
+      toast.error(error.message);
+    }
+  }, [error]);
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,6 +41,7 @@ export function App() {
 
   return (
     <main className={styles.main}>
+      <Toaster position="top-right" richColors />
       <h1>Weather Dashboard</h1>
       <SearchBar
         handleSubmit={handleSubmit}
