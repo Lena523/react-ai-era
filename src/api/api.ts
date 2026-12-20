@@ -1,5 +1,6 @@
 import { isErrorApiObject, isGeocodingResponse } from '@utils';
 import type { UnitValues, WeatherResponse } from '@app-types';
+import ApiError from './api-errors';
 
 interface FetchGeopositionProps {
   location: string;
@@ -13,41 +14,60 @@ interface FetchLocationProps {
 }
 
 export async function fetchGeoposition({ location, units }: FetchGeopositionProps) {
-  const response = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=3&language=en&format=json`,
-  );
+  let response: Response;
+  try {
+    response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=3&language=en&format=json`,
+    );
+  } catch (err) {
+    throw new ApiError({
+      code: 'NETWORK',
+      message: 'Network request failed',
+      endpoint: 'geocoding',
+      cause: err,
+    });
+  }
   if (!response.ok) {
-    throw new Error(`HTTP error! Status: ${response.status}`);
+    const errorData: unknown = await response.json().catch(() => null);
+    const reason = isErrorApiObject(errorData) ? errorData.reason : undefined;
+    throw ApiError.fromHttpStatus(response.status, 'geocoding', reason);
   }
   const data = await response.json();
+  if (!isGeocodingResponse(data)) {
+    throw new ApiError({
+      code: 'INVALID_RESPONSE',
+      message: 'Invalid geocoding response format',
+      endpoint: 'geocoding',
+      cause: data,
+    });
+  }
+  if (!data.results || data.results.length === 0) {
+    throw new ApiError({
+      code: 'NOT_FOUND',
+      message: 'Location not found',
+      endpoint: 'geocoding',
+    });
+  }
+  const weatherData = data.results[0];
+  const { id, latitude, longitude, name, country } = weatherData;
+  const fetchedResult = await fetchLocation({ latitude, longitude, units });
 
-  if (isErrorApiObject(data)) {
-    throw new Error(data.reason);
-  }
-  if (isGeocodingResponse(data) && data.results) {
-    const weatherData = data?.results[0];
-    const { id, latitude, longitude, name, country } = weatherData;
-    const fetchedResult = await fetchLocation({ latitude, longitude, units });
-    if (fetchedResult) {
-      return {
-        id: `${id.toString()}}`,
-        latitude: latitude,
-        longitude: longitude,
-        country: country,
-        name: name,
-        weather: fetchedResult,
-        units,
-      };
-    }
-  }
-  throw new Error('The location is not found');
+  return {
+    id: id.toString(),
+    latitude,
+    longitude,
+    country,
+    name,
+    weather: fetchedResult,
+    units,
+  };
 }
 
 async function fetchLocation({
   latitude,
   longitude,
   units,
-}: FetchLocationProps): Promise<WeatherResponse | null> {
+}: FetchLocationProps): Promise<WeatherResponse> {
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
@@ -56,9 +76,24 @@ async function fetchLocation({
     forecast_days: '1',
     ...units,
   });
-  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
-  if (!response.ok) {
-    throw new Error(`HTTP error! Status: ${response.status}`);
+
+  let response: Response;
+  try {
+    response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
+  } catch (err) {
+    throw new ApiError({
+      code: 'NETWORK',
+      message: 'Network request failed',
+      endpoint: 'forecast',
+      cause: err,
+    });
   }
+  if (!response.ok) {
+    const errorData: unknown = await response.json().catch(() => null);
+    const reason = isErrorApiObject(errorData) ? errorData.reason : undefined;
+
+    throw ApiError.fromHttpStatus(response.status, 'forecast', reason);
+  }
+
   return response.json();
 }

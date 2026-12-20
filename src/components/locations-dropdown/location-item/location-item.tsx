@@ -2,6 +2,7 @@ import type { SavedLocation, ActionType, UnitValues } from '@app-types';
 import { getWeatherInfo } from '@utils';
 import styles from './location-item.module.css';
 import useRefetchWeather from '@hooks/useRefetchWeather';
+import Spinner from '@/components/spinner';
 
 type LocationItemProps = {
   location: SavedLocation;
@@ -24,6 +25,10 @@ export default function LocationItem({ location, units, dispatch }: LocationItem
       },
     });
   };
+
+  if (location.status === 'loading') {
+    return <Spinner />;
+  }
 
   return (
     <div className={styles.item}>
