@@ -8,6 +8,7 @@ import { useWeather } from '@hooks/useWeather';
 import { useLocalStorage } from '@hooks/useLocalStorage';
 import Spinner from '@components/spinner';
 import { Toaster, toast } from 'sonner';
+import ErrorBoundary, { ErrorTrigger } from '@components/error-boundary';
 
 export function App() {
   const [weatherData, setWeatherData] = useState<WeatherDataState>({
@@ -49,19 +50,22 @@ export function App() {
         location={weatherData.location}
         units={weatherData.units}
       />
-      <div className={styles.content}>
-        <div className={styles.weatherSection}>
-          {isLoading && <Spinner />}
-          {!error && !isLoading && weather && (
-            <WeatherCard data={weather} isSaved={isSaved} dispatch={dispatch} />
-          )}
+      <ErrorBoundary>
+        <div className={styles.content}>
+          <div className={styles.weatherSection}>
+            {isLoading && <Spinner />}
+            {!error && !isLoading && weather && (
+              <WeatherCard data={weather} isSaved={isSaved} dispatch={dispatch} />
+            )}
+          </div>
+          <LocationsDropDown
+            locations={savedLocations}
+            units={weatherData.units}
+            dispatch={dispatch}
+          />
         </div>
-        <LocationsDropDown
-          locations={savedLocations}
-          units={weatherData.units}
-          dispatch={dispatch}
-        />
-      </div>
+        <ErrorTrigger />
+      </ErrorBoundary>
     </main>
   );
 }

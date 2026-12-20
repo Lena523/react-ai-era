@@ -1,0 +1,19 @@
+.trigger {
+  align-self: flex-end;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.trigger:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
