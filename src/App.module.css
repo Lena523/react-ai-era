@@ -1,9 +1,11 @@
 .main {
   max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
-  padding: 5rem 8rem;
+  padding: 3rem 8rem;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   gap: 2rem;
 }
@@ -18,10 +20,11 @@
 
 .weatherSection {
   flex: 2;
+  min-width: 0;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 200px;
 }
 
 .content > *:last-child {
@@ -45,6 +48,9 @@
 }
 
 @media (max-width: 880px) {
+  .main {
+    padding: 3rem;
+  }
   .content {
     flex-direction: column;
   }
@@ -53,5 +59,16 @@
   .content > *:last-child {
     width: 100%;
     flex: none;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 500px) {
+  .main {
+    padding: 1rem 2rem;
   }
 }
