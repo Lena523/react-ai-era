@@ -1,4 +1,4 @@
-import type { SavedLocation, ActionType, UnitValues } from '@app-types';
+import type { SavedLocation, ActionType, UnitValues, WeatherCardData } from '@app-types';
 import { getWeatherInfo } from '@utils';
 import styles from './location-item.module.css';
 import useRefetchWeather from '@hooks/useRefetchWeather';
@@ -7,11 +7,17 @@ import Spinner from '@/components/spinner';
 type LocationItemProps = {
   location: SavedLocation;
   units: UnitValues;
+  onRefetchSuccess?: (card: WeatherCardData) => void;
   dispatch: (action: ActionType) => void;
 };
 
-export default function LocationItem({ location, units, dispatch }: LocationItemProps) {
-  useRefetchWeather({ location, units, dispatch });
+export default function LocationItem({
+  location,
+  units,
+  dispatch,
+  onRefetchSuccess,
+}: LocationItemProps) {
+  useRefetchWeather({ location, units, dispatch, onRefetchSuccess });
 
   const weather = getWeatherInfo(location.weather?.code);
 

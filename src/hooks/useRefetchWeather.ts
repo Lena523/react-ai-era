@@ -1,16 +1,23 @@
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { fetchGeoposition } from '@api/api';
-import type { ActionType, SavedLocation, UnitValues } from '@app-types';
+import type { ActionType, SavedLocation, UnitValues, WeatherCardData } from '@app-types';
 import ApiError from '@/api/api-errors';
+import { mapWeatherToCard } from '@/utils';
 
 type RefetchWeatherProps = {
   location: SavedLocation;
   units: UnitValues;
+  onRefetchSuccess?: (card: WeatherCardData) => void;
   dispatch: (action: ActionType) => void;
 };
 
-export default function useRefetchWeather({ location, units, dispatch }: RefetchWeatherProps) {
+export default function useRefetchWeather({
+  location,
+  units,
+  onRefetchSuccess,
+  dispatch,
+}: RefetchWeatherProps) {
   useEffect(() => {
     if (location.status !== 'loading') return;
     let ignore = false;
@@ -37,6 +44,7 @@ export default function useRefetchWeather({ location, units, dispatch }: Refetch
               },
             },
           });
+          onRefetchSuccess?.(mapWeatherToCard(result));
         }
       } catch (err) {
         if (!ignore) {
@@ -58,5 +66,5 @@ export default function useRefetchWeather({ location, units, dispatch }: Refetch
     return () => {
       ignore = true;
     };
-  }, [location.id, location.name, location.status, units, dispatch]);
+  }, [location.id, location.name, location.status, units, dispatch, onRefetchSuccess]);
 }

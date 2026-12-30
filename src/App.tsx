@@ -3,7 +3,7 @@ import SearchBar from '@components/search-bar';
 import WeatherCard from '@components/weather-card';
 import LocationsDropDown from '@components/locations-dropdown';
 import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
-import { UNITS, type WeatherDataState, type UnitSystem } from '@app-types';
+import { UNITS, type WeatherDataState, type UnitSystem, type WeatherCardData } from '@app-types';
 import { useWeather } from '@hooks/useWeather';
 import { useLocalStorage } from '@hooks/useLocalStorage';
 import Spinner from '@components/spinner';
@@ -16,6 +16,7 @@ export function App() {
     units: UNITS.metric,
   });
   const [query, setQuery] = useState<WeatherDataState | null>(null);
+  const [refetchedCard, setRefetchedCard] = useState<WeatherCardData | null>(null);
   const { weather, error, isLoading } = useWeather({ query });
   const { savedLocations, dispatch } = useLocalStorage();
 
@@ -27,6 +28,7 @@ export function App() {
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setRefetchedCard(null);
     setQuery({ ...weatherData });
   };
 
@@ -38,7 +40,11 @@ export function App() {
     }));
   };
 
-  const isSaved = weather ? savedLocations.some((item) => item.id === weather.id) : false;
+  const activeWeather = refetchedCard ?? weather;
+
+  const isSaved = activeWeather
+    ? savedLocations.some((item) => item.id === activeWeather?.id)
+    : false;
 
   return (
     <main className={styles.main}>
@@ -54,12 +60,13 @@ export function App() {
         <div className={styles.content}>
           <div className={styles.weatherSection}>
             {isLoading && <Spinner />}
-            {!error && !isLoading && weather && (
-              <WeatherCard data={weather} isSaved={isSaved} dispatch={dispatch} />
+            {!error && !isLoading && activeWeather && (
+              <WeatherCard data={activeWeather} isSaved={isSaved} dispatch={dispatch} />
             )}
           </div>
           <LocationsDropDown
             locations={savedLocations}
+            onRefetchSuccess={setRefetchedCard}
             units={weatherData.units}
             dispatch={dispatch}
           />
