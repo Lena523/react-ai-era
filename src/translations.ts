@@ -28,7 +28,7 @@ export type Translation = {
 
 export const translations: Record<Lang, Translation> = {
   en: {
-    title: 'The weather today',
+    title: 'The weather dashboard',
     searchPlaceholder: 'your location',
     unitsAriaLabel: 'Units of measurement',
     metric: '°C',

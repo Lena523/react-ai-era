@@ -13,7 +13,10 @@ import { type Lang, translations } from './translations';
 import LanguageSwitcher from '@components/language-switcher';
 
 export function App() {
-  const [lang, setLang] = useState<Lang>('ru');
+  const [lang, setLang] = useState<Lang>(() => {
+    const saved = localStorage.getItem('lang');
+    return saved === 'en' || saved === 'ru' ? saved : 'en';
+  });
   const [weatherData, setWeatherData] = useState<Omit<WeatherDataState, 'lang'>>({
     location: '',
     units: UNITS.metric,
@@ -46,6 +49,12 @@ export function App() {
     }));
   };
 
+  const toggleLang = () => {
+    const next: Lang = lang === 'en' ? 'ru' : 'en';
+    setLang(next);
+    localStorage.setItem('lang', next);
+  };
+
   const activeWeather = refetchedCard ?? weather;
 
   const isSaved = activeWeather
@@ -57,12 +66,8 @@ export function App() {
       <Toaster position="top-right" richColors />
       <header className={styles.header}>
         <h1>{t.title}</h1>
-        <LanguageSwitcher
-          lang={lang}
-          toggleLang={() => setLang((prev) => (prev === 'en' ? 'ru' : 'en'))}
-        />
+        <LanguageSwitcher lang={lang} toggleLang={toggleLang} />
       </header>
-
       <SearchBar
         handleSubmit={handleSubmit}
         updateState={handleChange}
