@@ -1,3 +1,5 @@
+import type { Lang } from './translations';
+
 export interface CurrentUnits {
   weather_code: string;
   temperature_2m: string;
@@ -85,6 +87,7 @@ export type UnitValues = (typeof UNITS)[UnitSystem];
 export type WeatherDataState = {
   location: string;
   units: UnitValues;
+  lang: Lang;
 };
 
 export type Status = 'idle' | 'loading' | 'success' | 'error';

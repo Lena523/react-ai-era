@@ -1,3 +1,5 @@
+import type { Lang } from '@/translations';
+
 export type ApiErrorCode =
   | 'NOT_FOUND'
   | 'NETWORK'
@@ -14,19 +16,22 @@ export interface ApiErrorOptions {
   endpoint?: ApiEndpoint;
   statusCode?: number;
   cause?: unknown;
+  lang?: Lang;
 }
 
 export default class ApiError extends Error {
   readonly code: ApiErrorCode;
   readonly endpoint?: ApiEndpoint;
   readonly statusCode?: number;
+  readonly lang?: Lang;
 
-  constructor({ code, message, endpoint, statusCode, cause }: ApiErrorOptions) {
+  constructor({ code, message, endpoint, statusCode, cause, lang }: ApiErrorOptions) {
     super(message, { cause });
     this.name = 'ApiError';
     this.code = code;
     this.endpoint = endpoint;
     this.statusCode = statusCode;
+    this.lang = lang;
   }
 
   get isRetryable(): boolean {

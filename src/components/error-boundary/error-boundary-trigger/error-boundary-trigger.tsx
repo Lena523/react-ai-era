@@ -1,7 +1,12 @@
 import { useState } from 'react';
+import type { Translation } from '@/translations';
 import styles from './error-boundary-trigger.module.css';
 
-export default function ErrorTrigger() {
+type ErrorTriggerProps = {
+  t: Translation;
+};
+
+export default function ErrorTrigger({ t }: ErrorTriggerProps) {
   const [hasTriggered, setHasTriggered] = useState(false);
 
   if (hasTriggered) {
@@ -10,7 +15,7 @@ export default function ErrorTrigger() {
 
   return (
     <button className={styles.trigger} type="button" onClick={() => setHasTriggered(true)}>
-      Test Error Boundary
+      {t.testErrorBoundary}
     </button>
   );
 }

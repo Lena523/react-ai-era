@@ -1,10 +1,12 @@
 import { isErrorApiObject, isGeocodingResponse } from '@utils';
 import type { UnitValues, WeatherResponse } from '@app-types';
 import ApiError from './api-errors';
+import type { Lang } from '@/translations';
 
 interface FetchGeopositionProps {
   location: string;
   units: UnitValues;
+  lang: Lang;
 }
 
 interface FetchLocationProps {
@@ -13,11 +15,11 @@ interface FetchLocationProps {
   units: UnitValues;
 }
 
-export async function fetchGeoposition({ location, units }: FetchGeopositionProps) {
+export async function fetchGeoposition({ location, units, lang }: FetchGeopositionProps) {
   let response: Response;
   try {
     response = await fetch(
-      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=en&format=json`,
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=${lang}&format=json`,
     );
   } catch (err) {
     throw new ApiError({

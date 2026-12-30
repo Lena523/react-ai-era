@@ -36,6 +36,14 @@
   flex: 1;
 }
 
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
 @media (max-width: 880px) {
   .content {
     flex-direction: column;

@@ -9,27 +9,33 @@ import { useLocalStorage } from '@hooks/useLocalStorage';
 import Spinner from '@components/spinner';
 import { Toaster, toast } from 'sonner';
 import ErrorBoundary, { ErrorTrigger } from '@components/error-boundary';
+import { type Lang, translations } from './translations';
+import LanguageSwitcher from '@components/language-switcher';
 
 export function App() {
-  const [weatherData, setWeatherData] = useState<WeatherDataState>({
+  const [lang, setLang] = useState<Lang>('ru');
+  const [weatherData, setWeatherData] = useState<Omit<WeatherDataState, 'lang'>>({
     location: '',
     units: UNITS.metric,
   });
+
   const [query, setQuery] = useState<WeatherDataState | null>(null);
   const [refetchedCard, setRefetchedCard] = useState<WeatherCardData | null>(null);
   const { weather, error, isLoading } = useWeather({ query });
   const { savedLocations, dispatch } = useLocalStorage();
+  const t = translations[lang];
 
   useEffect(() => {
     if (error) {
-      toast.error(error.message);
+      const errorT = translations[error.lang ?? 'en'];
+      toast.error(errorT.errors[error.code] ?? errorT.errors.INVALID_RESPONSE);
     }
   }, [error]);
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setRefetchedCard(null);
-    setQuery({ ...weatherData });
+    setQuery({ ...weatherData, lang });
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -49,29 +55,38 @@ export function App() {
   return (
     <main className={styles.main}>
       <Toaster position="top-right" richColors />
-      <h1>Weather Dashboard</h1>
+      <header className={styles.header}>
+        <h1>{t.title}</h1>
+        <LanguageSwitcher
+          lang={lang}
+          toggleLang={() => setLang((prev) => (prev === 'en' ? 'ru' : 'en'))}
+        />
+      </header>
+
       <SearchBar
         handleSubmit={handleSubmit}
         updateState={handleChange}
         location={weatherData.location}
         units={weatherData.units}
+        t={t}
       />
-      <ErrorBoundary>
+      <ErrorBoundary t={t}>
         <div className={styles.content}>
           <div className={styles.weatherSection}>
             {isLoading && <Spinner />}
             {!error && !isLoading && activeWeather && (
-              <WeatherCard data={activeWeather} isSaved={isSaved} dispatch={dispatch} />
+              <WeatherCard data={activeWeather} isSaved={isSaved} dispatch={dispatch} t={t} />
             )}
           </div>
           <LocationsDropDown
             locations={savedLocations}
+            t={t}
             onRefetchSuccess={setRefetchedCard}
             units={weatherData.units}
             dispatch={dispatch}
           />
         </div>
-        <ErrorTrigger />
+        <ErrorTrigger t={t} />
       </ErrorBoundary>
     </main>
   );

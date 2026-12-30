@@ -1,0 +1,12 @@
+.button {
+  padding: 12px;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 50%;
+  transition: background-color 0.15s ease;
+  background-color: var(--accent-color);
+}
+
+.button:hover {
+  background-color: var(--accent-hover);
+}

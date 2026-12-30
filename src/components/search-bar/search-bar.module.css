@@ -19,7 +19,7 @@
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  font-size: 16px;
+  font-size: 18px;
   transition:
     outline-width 0.1s ease,
     outline-color 0.1s ease;

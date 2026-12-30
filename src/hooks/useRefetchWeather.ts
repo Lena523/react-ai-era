@@ -4,10 +4,12 @@ import { fetchGeoposition } from '@api/api';
 import type { ActionType, SavedLocation, UnitValues, WeatherCardData } from '@app-types';
 import ApiError from '@/api/api-errors';
 import { mapWeatherToCard } from '@/utils';
+import type { Translation } from '@/translations';
 
 type RefetchWeatherProps = {
   location: SavedLocation;
   units: UnitValues;
+  t: Translation;
   onRefetchSuccess?: (card: WeatherCardData) => void;
   dispatch: (action: ActionType) => void;
 };
@@ -15,6 +17,7 @@ type RefetchWeatherProps = {
 export default function useRefetchWeather({
   location,
   units,
+  t,
   onRefetchSuccess,
   dispatch,
 }: RefetchWeatherProps) {
@@ -26,6 +29,7 @@ export default function useRefetchWeather({
         const result = await fetchGeoposition({
           location: location.name,
           units,
+          lang: 'ru',
         });
         const {
           weather: { current },
@@ -48,8 +52,8 @@ export default function useRefetchWeather({
         }
       } catch (err) {
         if (!ignore) {
-          const message = err instanceof ApiError ? err.message : 'Unexpected error';
-          toast.error(`Failed to update ${location.name}: ${message}`);
+          const message = err instanceof ApiError ? t.errors[err.code] : t.errors.INVALID_RESPONSE;
+          toast.error(`${t.refetchFailedPrefix} ${location.name}: ${message}`);
           dispatch({
             type: 'refetch',
             payload: {
@@ -66,5 +70,5 @@ export default function useRefetchWeather({
     return () => {
       ignore = true;
     };
-  }, [location.id, location.name, location.status, units, dispatch, onRefetchSuccess]);
+  }, [location.id, location.name, location.status, units, t, dispatch, onRefetchSuccess]);
 }

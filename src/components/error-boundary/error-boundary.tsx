@@ -1,8 +1,10 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import type { Translation } from '@/translations';
 import styles from './error-boundary.module.css';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
+  t: Translation;
 }
 
 interface ErrorBoundaryState {
@@ -30,12 +32,13 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
 
   render() {
     if (this.state.hasError) {
+      const { t } = this.props;
       return (
         <div className={styles.fallback}>
-          <h3>An Error Has Occurred</h3>
-          <p>Something went wrong. Please try again later.</p>
+          <h3>{t.errorBoundaryTitle}</h3>
+          <p>{t.errorBoundaryText}</p>
           <button className={styles.resetButton} type="button" onClick={this.handleReset}>
-            Try again
+            {t.tryAgain}
           </button>
         </div>
       );

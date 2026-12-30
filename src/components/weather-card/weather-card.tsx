@@ -3,18 +3,20 @@ import { getWeatherInfo, changeCardFormat } from '@utils';
 import type { ActionType, WeatherCardData } from '@app-types';
 import CardItem from './card-item/card-item';
 import WeatherCardHeader from './weather-card-header/weather-card-header';
+import type { Translation } from '@/translations';
 
 type WeatherCardProps = {
   data: WeatherCardData | null;
   isSaved: boolean;
+  t: Translation;
   dispatch: (action: ActionType) => void;
 };
 
-export default function WeatherCard({ data, dispatch, isSaved }: WeatherCardProps) {
+export default function WeatherCard({ data, dispatch, isSaved, t }: WeatherCardProps) {
   if (!data) {
     return null;
   }
-  const weather = getWeatherInfo(data.weatherCode);
+  const weather = getWeatherInfo(data.weatherCode, t);
   const locationsItem = changeCardFormat(data);
 
   return (
@@ -26,35 +28,43 @@ export default function WeatherCard({ data, dispatch, isSaved }: WeatherCardProp
         icon={weather.icon}
       />
       <div className={styles.mainTemp}>
-        <span className={styles.tempValue}>
-          {Math.round(data.temperature)}
-          {data.units.temperature_2m}
-        </span>
-        <span className={styles.feelsLike}>
-          Feels like {Math.round(data.apparentTemperature)}
-          {data.units.apparent_temperature}
-        </span>
+        <div className={styles.mainInfo}>
+          <span className={styles.tempValue}>
+            {Math.round(data.temperature)}
+            {data.units.temperature_2m}
+          </span>
+          <span className={styles.feelsLike}>
+            {t.feelsLike} {Math.round(data.apparentTemperature)}
+            {data.units.apparent_temperature}
+          </span>
+        </div>
         <button
           className={styles.button}
           type="button"
           onClick={() => dispatch({ type: 'add', payload: locationsItem })}
           disabled={isSaved}
         >
-          {isSaved ? 'Saved' : 'Save'}
+          {isSaved ? t.saved : t.save}
         </button>
       </div>
 
       <div className={styles.detailsGrid}>
-        <CardItem itemText="Wind" itemValue={data.humidity} itemUnit={data.units.wind_speed_10m} />
         <CardItem
-          itemText="Humidity"
-          itemValue={data.humidity}
-          itemUnit={data.units.relative_humidity_2m}
+          itemText={t.wind}
+          itemValue={data.windSpeed}
+          itemUnit={t.unitSymbols[data.units.wind_speed_10m] ?? data.units.wind_speed_10m}
         />
         <CardItem
-          itemText="Precipitation"
+          itemText={t.humidity}
+          itemValue={data.humidity}
+          itemUnit={
+            t.unitSymbols[data.units.relative_humidity_2m] ?? data.units.relative_humidity_2m
+          }
+        />
+        <CardItem
+          itemText={t.precipitation}
           itemValue={data.precipitation}
-          itemUnit={data.units.precipitation}
+          itemUnit={t.unitSymbols[data.units.precipitation] ?? data.units.precipitation}
         />
       </div>
     </article>

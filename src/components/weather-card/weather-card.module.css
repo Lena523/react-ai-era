@@ -10,12 +10,19 @@
 
 .mainTemp {
   display: flex;
+  justify-content: space-between;
   align-items: baseline;
   gap: 16px;
 }
 
+.mainInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .tempValue {
-  font-size: 56px;
+  font-size: 46px;
   font-weight: 700;
   line-height: 1;
   color: var(--accent-color);
@@ -23,6 +30,7 @@
 
 .feelsLike {
   font-size: 16px;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 

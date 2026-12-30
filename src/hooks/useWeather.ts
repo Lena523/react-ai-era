@@ -30,11 +30,19 @@ export function useWeather({ query }: WeatherQueryProps) {
         if (!ignore) {
           setError(
             err instanceof ApiError
-              ? err
+              ? new ApiError({
+                  code: err.code,
+                  message: err.message,
+                  endpoint: err.endpoint,
+                  statusCode: err.statusCode,
+                  cause: err,
+                  lang: query.lang,
+                })
               : new ApiError({
                   code: 'INVALID_RESPONSE',
                   message: err instanceof Error ? err.message : 'Unexpected error',
                   cause: err,
+                  lang: query.lang,
                 }),
           );
         }
