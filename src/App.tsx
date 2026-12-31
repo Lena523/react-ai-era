@@ -60,6 +60,7 @@ export function App() {
   };
 
   const activeWeather = refetchedCard ?? weather;
+  const showError = !refetchedCard && Boolean(error);
 
   const isSaved = activeWeather
     ? savedLocations.some((item) => item.id === activeWeather?.id)
@@ -83,7 +84,7 @@ export function App() {
         <div className={styles.content}>
           <div className={styles.weatherSection}>
             {isLoading && <Spinner />}
-            {!error && !isLoading && activeWeather && (
+            {!showError && !isLoading && activeWeather && (
               <WeatherCard data={activeWeather} isSaved={isSaved} dispatch={dispatch} t={t} />
             )}
           </div>

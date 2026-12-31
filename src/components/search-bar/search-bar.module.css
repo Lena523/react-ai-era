@@ -44,6 +44,11 @@
   background-color: var(--accent-hover);
 }
 
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .units {
   display: inline-grid;
   grid-template-columns: 1fr 1fr;

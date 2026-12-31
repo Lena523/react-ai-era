@@ -35,6 +35,6 @@
   color: var(--text-primary);
 }
 
-.city::after {
+.withComma::after {
   content: ',';
 }

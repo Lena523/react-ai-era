@@ -52,7 +52,7 @@ export default function SearchBar({
               <span>{t.imperial}</span>
             </label>
           </div>
-          <button className={styles.button} type="submit">
+          <button className={styles.button} disabled={location.length === 0} type="submit">
             {t.search}
           </button>
         </div>
