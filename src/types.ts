@@ -111,6 +111,7 @@ export type ActionType =
       type: 'refetch';
       payload: {
         id: string;
+        name: string;
         status: Status;
         weather?: SavedLocation['weather'];
         units?: CurrentUnits;

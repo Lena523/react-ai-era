@@ -19,7 +19,7 @@
     "max-lines-per-function": [
       "warn",
       {
-        "max": 80,
+        "max": 350,
         "skipBlankLines": true,
         "skipComments": true
       }

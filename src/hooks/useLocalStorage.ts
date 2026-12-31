@@ -18,6 +18,7 @@ function reducer(state: SavedLocation[] | [], action: ActionType): SavedLocation
         item.id === action.payload.id
           ? {
               ...item,
+              name: action.payload.name,
               status: action.payload.status,
               error: action.payload.error,
               weather: action.payload.weather ?? item.weather,

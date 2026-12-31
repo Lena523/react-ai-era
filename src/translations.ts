@@ -24,12 +24,13 @@ export type Translation = {
   errorBoundaryText: string;
   tryAgain: string;
   testErrorBoundary: string;
+  dataTooltip: string;
 };
 
 export const translations: Record<Lang, Translation> = {
   en: {
-    title: 'The weather dashboard',
-    searchPlaceholder: 'your location',
+    title: 'Be Your Own Forecaster',
+    searchPlaceholder: 'Where to check?',
     unitsAriaLabel: 'Units of measurement',
     metric: '°C',
     imperial: '°F',
@@ -73,7 +74,7 @@ export const translations: Record<Lang, Translation> = {
     },
     unitSymbols: {},
     errors: {
-      NOT_FOUND: 'City not found',
+      NOT_FOUND: 'Nothing found',
       NETWORK: 'Network error',
       RATE_LIMIT: 'Too many requests',
       BAD_REQUEST: 'Invalid request',
@@ -85,10 +86,11 @@ export const translations: Record<Lang, Translation> = {
     errorBoundaryText: 'Something went wrong. Please try again later.',
     tryAgain: 'Try again',
     testErrorBoundary: 'Test Error Boundary',
+    dataTooltip: 'refresh',
   },
   ru: {
-    title: 'Погода сегодня',
-    searchPlaceholder: 'ваш город',
+    title: 'Сам себе синоптик',
+    searchPlaceholder: 'Где смотрим погоду?',
     unitsAriaLabel: 'Единицы измерения',
     metric: '°C',
     imperial: '°F',
@@ -140,7 +142,7 @@ export const translations: Record<Lang, Translation> = {
       inch: 'дюйм',
     },
     errors: {
-      NOT_FOUND: 'Город не найден',
+      NOT_FOUND: 'Ничего не нашлось',
       NETWORK: 'Ошибка сети',
       RATE_LIMIT: 'Слишком много запросов',
       BAD_REQUEST: 'Некорректный запрос',
@@ -152,5 +154,6 @@ export const translations: Record<Lang, Translation> = {
     errorBoundaryText: 'Что-то пошло не так. Попробуйте позже.',
     tryAgain: 'Попробовать снова',
     testErrorBoundary: 'Проверить Error Boundary',
+    dataTooltip: 'обновить',
   },
 };

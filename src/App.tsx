@@ -39,6 +39,10 @@ export function App() {
     e.preventDefault();
     setRefetchedCard(null);
     setQuery({ ...weatherData, lang });
+    setWeatherData((prev) => ({
+      ...prev,
+      location: '',
+    }));
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -86,6 +90,7 @@ export function App() {
           <LocationsDropDown
             locations={savedLocations}
             t={t}
+            lang={lang}
             onRefetchSuccess={setRefetchedCard}
             units={weatherData.units}
             dispatch={dispatch}

@@ -34,3 +34,7 @@
   font-weight: 700;
   color: var(--text-primary);
 }
+
+.city::after {
+  content: ',';
+}

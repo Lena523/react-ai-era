@@ -1,12 +1,13 @@
 import type { SavedLocation, ActionType, UnitValues, WeatherCardData } from '@app-types';
 import LocationItem from './location-item/location-item';
 import styles from './locations-dropdown.module.css';
-import type { Translation } from '@/translations';
+import type { Lang, Translation } from '@/translations';
 
 type LocationsDropDownProps = {
   locations: SavedLocation[];
   units: UnitValues;
   t: Translation;
+  lang: Lang;
   onRefetchSuccess?: (card: WeatherCardData) => void;
   dispatch: (action: ActionType) => void;
 };
@@ -15,6 +16,7 @@ export default function LocationsDropDown({
   locations,
   units,
   t,
+  lang,
   dispatch,
   onRefetchSuccess,
 }: LocationsDropDownProps) {
@@ -28,6 +30,7 @@ export default function LocationsDropDown({
               location={location}
               units={units}
               t={t}
+              lang={lang}
               dispatch={dispatch}
               onRefetchSuccess={onRefetchSuccess}
             />

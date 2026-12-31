@@ -4,12 +4,13 @@ import { fetchGeoposition } from '@api/api';
 import type { ActionType, SavedLocation, UnitValues, WeatherCardData } from '@app-types';
 import ApiError from '@/api/api-errors';
 import { mapWeatherToCard } from '@/utils';
-import type { Translation } from '@/translations';
+import type { Lang, Translation } from '@/translations';
 
 type RefetchWeatherProps = {
   location: SavedLocation;
   units: UnitValues;
   t: Translation;
+  lang: Lang;
   onRefetchSuccess?: (card: WeatherCardData) => void;
   dispatch: (action: ActionType) => void;
 };
@@ -18,6 +19,7 @@ export default function useRefetchWeather({
   location,
   units,
   t,
+  lang,
   onRefetchSuccess,
   dispatch,
 }: RefetchWeatherProps) {
@@ -29,7 +31,7 @@ export default function useRefetchWeather({
         const result = await fetchGeoposition({
           location: location.name,
           units,
-          lang: 'ru',
+          lang: lang,
         });
         const {
           weather: { current },
@@ -39,6 +41,7 @@ export default function useRefetchWeather({
             type: 'refetch',
             payload: {
               id: location.id,
+              name: result.name,
               status: 'success',
               units: result.weather.current_units,
               weather: {
@@ -58,6 +61,7 @@ export default function useRefetchWeather({
             type: 'refetch',
             payload: {
               id: location.id,
+              name: location.name,
               status: 'error',
               error: message,
             },
@@ -70,5 +74,5 @@ export default function useRefetchWeather({
     return () => {
       ignore = true;
     };
-  }, [location.id, location.name, location.status, units, t, dispatch, onRefetchSuccess]);
+  }, [location.id, location.name, location.status, units, t, lang, dispatch, onRefetchSuccess]);
 }

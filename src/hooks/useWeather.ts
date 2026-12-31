@@ -13,16 +13,24 @@ export function useWeather({ query }: WeatherQueryProps) {
   const [error, setError] = useState<ApiError | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  const location = query?.location;
+  const units = query?.units;
+  const lang = query?.lang;
+
   useEffect(() => {
     async function startFetching() {
-      if (!query) {
+      if (!location || !units || !lang) {
         return;
       }
       setIsLoading(true);
       setError(null);
       setWeather(null);
       try {
-        const result = await fetchGeoposition(query);
+        const result = await fetchGeoposition({
+          location: location,
+          units: units,
+          lang: lang,
+        });
         if (!ignore) {
           setWeather(mapWeatherToCard(result));
         }
@@ -36,13 +44,13 @@ export function useWeather({ query }: WeatherQueryProps) {
                   endpoint: err.endpoint,
                   statusCode: err.statusCode,
                   cause: err,
-                  lang: query.lang,
+                  lang: lang,
                 })
               : new ApiError({
                   code: 'INVALID_RESPONSE',
                   message: err instanceof Error ? err.message : 'Unexpected error',
                   cause: err,
-                  lang: query.lang,
+                  lang: lang,
                 }),
           );
         }
@@ -58,7 +66,7 @@ export function useWeather({ query }: WeatherQueryProps) {
     return () => {
       ignore = true;
     };
-  }, [query]);
+  }, [location, units, lang]);
 
   return { weather, error, isLoading };
 }

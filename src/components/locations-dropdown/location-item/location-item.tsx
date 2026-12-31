@@ -3,12 +3,13 @@ import { getWeatherInfo } from '@utils';
 import styles from './location-item.module.css';
 import useRefetchWeather from '@hooks/useRefetchWeather';
 import Spinner from '@/components/spinner';
-import type { Translation } from '@/translations';
+import type { Lang, Translation } from '@/translations';
 
 type LocationItemProps = {
   location: SavedLocation;
   units: UnitValues;
   t: Translation;
+  lang: Lang;
   onRefetchSuccess?: (card: WeatherCardData) => void;
   dispatch: (action: ActionType) => void;
 };
@@ -17,10 +18,11 @@ export default function LocationItem({
   location,
   units,
   t,
+  lang,
   dispatch,
   onRefetchSuccess,
 }: LocationItemProps) {
-  useRefetchWeather({ location, units, dispatch, onRefetchSuccess, t });
+  useRefetchWeather({ location, units, dispatch, onRefetchSuccess, t, lang });
 
   const weather = getWeatherInfo(location.weather?.code, t);
 
@@ -30,6 +32,7 @@ export default function LocationItem({
       type: 'refetch',
       payload: {
         id: location.id,
+        name: location.name,
         status: 'loading',
       },
     });
@@ -40,7 +43,7 @@ export default function LocationItem({
   }
 
   return (
-    <div className={styles.item}>
+    <div className={styles.item} data-tooltip={t.dataTooltip}>
       <button type="button" className={styles.info} onClick={handleRefetch}>
         <div className={styles.firstLine}>
           <span className={styles.city}>{location.name}</span>
