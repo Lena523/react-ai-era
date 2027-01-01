@@ -71,12 +71,12 @@ export type ErrorApiObject = {
 export const UNITS = {
   metric: {
     temperature_unit: 'celsius',
-    wind_speed_unit: 'kmh',
+    wind_speed_unit: 'ms',
     precipitation_unit: 'mm',
   },
   imperial: {
     temperature_unit: 'fahrenheit',
-    wind_speed_unit: 'mph',
+    wind_speed_unit: 'ms',
     precipitation_unit: 'inch',
   },
 } as const;

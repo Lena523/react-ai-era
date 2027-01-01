@@ -1,17 +1,17 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { toast } from 'sonner';
-import { fetchGeoposition } from '@api/api';
+import { fetchGeopositionById } from '@api/api';
 import ApiError from '@/api/api-errors';
 import { mapWeatherToCard } from '@/utils';
 import { UNITS, type CurrentUnits, type SavedLocation } from '@app-types';
 import { translations } from '@/translations';
 import useRefetchWeather from './useRefetchWeather';
 
-type FetchGeopositionResult = Awaited<ReturnType<typeof fetchGeoposition>>;
+type FetchGeopositionByIdResult = Awaited<ReturnType<typeof fetchGeopositionById>>;
 
 vi.mock('@api/api', () => ({
-  fetchGeoposition: vi.fn(),
+  fetchGeopositionById: vi.fn(),
 }));
 
 vi.mock('sonner', () => ({
@@ -25,7 +25,7 @@ const metricUnits: CurrentUnits = {
   temperature_2m: '°C',
   relative_humidity_2m: '%',
   apparent_temperature: '°C',
-  wind_speed_10m: 'km/h',
+  wind_speed_10m: 'm/s',
   precipitation: 'mm',
 };
 
@@ -43,10 +43,10 @@ const baseLocation: SavedLocation = {
   status: 'idle',
 };
 
-const apiResult: FetchGeopositionResult = {
+const apiResult: FetchGeopositionByIdResult = {
   id: 'minsk-1',
-  name: 'Minsk',
-  country: 'Belarus',
+  name: 'Минск',
+  country: 'Беларусь',
   latitude: 53.9,
   longitude: 27.56,
   units: UNITS.metric,
@@ -82,11 +82,11 @@ describe('useRefetchWeather', () => {
       }),
     );
 
-    expect(fetchGeoposition).not.toHaveBeenCalled();
+    expect(fetchGeopositionById).not.toHaveBeenCalled();
   });
 
   it('dispatches success payload and calls onRefetchSuccess when refetch succeeds', async () => {
-    vi.mocked(fetchGeoposition).mockResolvedValueOnce(apiResult);
+    vi.mocked(fetchGeopositionById).mockResolvedValueOnce(apiResult);
     const dispatch = vi.fn();
     const onRefetchSuccess = vi.fn();
 
@@ -105,8 +105,8 @@ describe('useRefetchWeather', () => {
       expect(dispatch).toHaveBeenCalledTimes(1);
     });
 
-    expect(fetchGeoposition).toHaveBeenCalledWith({
-      location: 'Minsk',
+    expect(fetchGeopositionById).toHaveBeenCalledWith({
+      locationId: 'minsk-1',
       units: UNITS.metric,
       lang: 'ru',
     });
@@ -114,7 +114,7 @@ describe('useRefetchWeather', () => {
       type: 'refetch',
       payload: {
         id: 'minsk-1',
-        name: 'Minsk',
+        name: 'Минск',
         status: 'success',
         units: metricUnits,
         weather: {
@@ -129,7 +129,7 @@ describe('useRefetchWeather', () => {
 
   it('shows localized ApiError toast and dispatches error status on ApiError', async () => {
     const t = translations.ru;
-    vi.mocked(fetchGeoposition).mockRejectedValueOnce(
+    vi.mocked(fetchGeopositionById).mockRejectedValueOnce(
       new ApiError({ code: 'NETWORK', message: 'Failed to fetch' }),
     );
     const dispatch = vi.fn();
@@ -162,7 +162,7 @@ describe('useRefetchWeather', () => {
 
   it('falls back to INVALID_RESPONSE message when a non-ApiError is thrown', async () => {
     const t = translations.en;
-    vi.mocked(fetchGeoposition).mockRejectedValueOnce(new Error('Unknown crash'));
+    vi.mocked(fetchGeopositionById).mockRejectedValueOnce(new Error('Unknown crash'));
     const dispatch = vi.fn();
 
     renderHook(() =>
@@ -194,8 +194,8 @@ describe('useRefetchWeather', () => {
   });
 
   it('ignores late response after unmount', async () => {
-    let resolveRequest!: (value: FetchGeopositionResult) => void;
-    vi.mocked(fetchGeoposition).mockReturnValueOnce(
+    let resolveRequest!: (value: FetchGeopositionByIdResult) => void;
+    vi.mocked(fetchGeopositionById).mockReturnValueOnce(
       new Promise((resolve) => {
         resolveRequest = resolve;
       }),

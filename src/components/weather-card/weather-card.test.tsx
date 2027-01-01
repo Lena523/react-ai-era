@@ -25,7 +25,7 @@ const sampleCard: WeatherCardData = {
     temperature_2m: '°C',
     relative_humidity_2m: '%',
     apparent_temperature: '°C',
-    wind_speed_10m: 'km/h',
+    wind_speed_10m: 'm/s',
     precipitation: 'mm',
   },
 };
@@ -65,7 +65,7 @@ describe('WeatherCard', () => {
 
     expect(screen.getByText(ru.weatherLabels[0])).toBeInTheDocument();
     expect(screen.getByText(`${ru.feelsLike} 16°C`)).toBeInTheDocument();
-    expect(screen.getByText(ru.unitSymbols['km/h'])).toBeInTheDocument();
+    expect(screen.getByText(ru.unitSymbols['m/s'])).toBeInTheDocument();
     expect(screen.getByText(ru.unitSymbols.mm)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: ru.save })).toBeEnabled();
   });

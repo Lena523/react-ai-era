@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { toast } from 'sonner';
-import { fetchGeoposition } from '@api/api';
+import { fetchGeopositionById } from '@api/api';
 import type { ActionType, SavedLocation, UnitValues, WeatherCardData } from '@app-types';
 import ApiError from '@/api/api-errors';
 import { mapWeatherToCard } from '@/utils';
@@ -28,8 +28,8 @@ export default function useRefetchWeather({
     let ignore = false;
     async function refetchWeather() {
       try {
-        const result = await fetchGeoposition({
-          location: location.name,
+        const result = await fetchGeopositionById({
+          locationId: location.id,
           units,
           lang: lang,
         });

@@ -4,6 +4,7 @@ import type {
   WeatherResult,
   SavedLocation,
   WeatherCardData,
+  GeocodingResult,
 } from '@app-types';
 import type { Translation } from './translations';
 
@@ -65,6 +66,25 @@ export function isGeocodingResponse(data: unknown): data is GeocodingResponse {
   }
 
   return 'generationtime_ms' in data && typeof data.generationtime_ms === 'number';
+}
+
+export function isGeocodingResponseById(data: unknown): data is GeocodingResult {
+  if (typeof data !== 'object' || data === null) {
+    return false;
+  }
+
+  return (
+    'id' in data &&
+    typeof data.id === 'number' &&
+    'name' in data &&
+    typeof data.name === 'string' &&
+    'latitude' in data &&
+    typeof data.latitude === 'number' &&
+    'longitude' in data &&
+    typeof data.longitude === 'number' &&
+    'country' in data &&
+    typeof data.country === 'string'
+  );
 }
 
 export const mapWeatherToCard = (dataResponse: WeatherResult): WeatherCardData => {

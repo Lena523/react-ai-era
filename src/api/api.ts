@@ -1,4 +1,4 @@
-import { isErrorApiObject, isGeocodingResponse } from '@utils';
+import { isErrorApiObject, isGeocodingResponse, isGeocodingResponseById } from '@utils';
 import type { UnitValues, WeatherResponse } from '@app-types';
 import ApiError from './api-errors';
 import type { Lang } from '@/translations';
@@ -13,6 +13,55 @@ interface FetchLocationProps {
   latitude: number;
   longitude: number;
   units: UnitValues;
+}
+
+interface FetchGeopositionByIdProps {
+  locationId: string;
+  units: UnitValues;
+  lang: Lang;
+}
+
+export async function fetchGeopositionById({ locationId, units, lang }: FetchGeopositionByIdProps) {
+  let response: Response;
+  try {
+    response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/get?id=${encodeURIComponent(locationId)}&language=${lang}`,
+    );
+  } catch (err) {
+    throw new ApiError({
+      code: 'NETWORK',
+      message: 'Network request failed',
+      endpoint: 'geocoding',
+      cause: err,
+    });
+  }
+  if (!response.ok) {
+    const errorData: unknown = await response.json().catch(() => null);
+    const reason = isErrorApiObject(errorData) ? errorData.reason : undefined;
+    throw ApiError.fromHttpStatus(response.status, 'geocoding', reason);
+  }
+  const data: unknown = await response.json();
+  if (!isGeocodingResponseById(data)) {
+    throw new ApiError({
+      code: 'INVALID_RESPONSE',
+      message: 'Invalid geocoding response format',
+      endpoint: 'geocoding',
+      cause: data,
+    });
+  }
+
+  const { id, latitude, longitude, name, country } = data;
+  const fetchedResult = await fetchLocation({ latitude, longitude, units });
+
+  return {
+    id: id.toString(),
+    latitude,
+    longitude,
+    country,
+    name,
+    weather: fetchedResult,
+    units,
+  };
 }
 
 export async function fetchGeoposition({ location, units, lang }: FetchGeopositionProps) {

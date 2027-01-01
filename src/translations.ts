@@ -133,11 +133,7 @@ export const translations: Record<Lang, Translation> = {
       99: 'Гроза с сильным градом',
     },
     unitSymbols: {
-      'km/h': 'км/ч',
-      'mp/h': 'миль/ч',
-      mph: 'миль/ч',
       'm/s': 'м/с',
-      kn: 'уз',
       mm: 'мм',
       inch: 'дюйм',
     },

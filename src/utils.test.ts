@@ -7,6 +7,7 @@ import {
   initLocations,
   isErrorApiObject,
   isGeocodingResponse,
+  isGeocodingResponseById,
   mapWeatherToCard,
 } from './utils';
 
@@ -37,6 +38,14 @@ const sampleWeatherResult: WeatherResult = {
       precipitation: 2.1,
     },
   },
+};
+
+const validLocation = {
+  id: 625144,
+  name: 'Minsk',
+  latitude: 53.9,
+  longitude: 27.5667,
+  country: 'Belarus',
 };
 
 describe('utils', () => {
@@ -172,5 +181,44 @@ describe('utils', () => {
         },
       ]);
     });
+  });
+});
+
+describe('isGeocodingResponseById', () => {
+  it('returns true for a valid location object (including extra API fields)', () => {
+    expect(isGeocodingResponseById(validLocation)).toBe(true);
+    expect(
+      isGeocodingResponseById({
+        ...validLocation,
+        elevation: 280,
+        timezone: 'Europe/Minsk',
+      }),
+    ).toBe(true);
+  });
+
+  it.each([null, undefined, 'Minsk', 625144, true, []])(
+    'returns false for non-object or array value: %j',
+    (value) => {
+      expect(isGeocodingResponseById(value)).toBe(false);
+    },
+  );
+
+  it.each(['id', 'name', 'latitude', 'longitude', 'country'] as const)(
+    'returns false when required field "%s" is missing',
+    (field) => {
+      const copy: Record<string, unknown> = { ...validLocation };
+      delete copy[field];
+      expect(isGeocodingResponseById(copy)).toBe(false);
+    },
+  );
+
+  it.each([
+    ['id', '625144'],
+    ['name', 123],
+    ['latitude', '53.9'],
+    ['longitude', null],
+    ['country', undefined],
+  ] as const)('returns false when field "%s" has wrong type', (field, badValue) => {
+    expect(isGeocodingResponseById({ ...validLocation, [field]: badValue })).toBe(false);
   });
 });
